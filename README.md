@@ -1,4 +1,4 @@
-# html! — Declarative HTML Macro for Rust
+## html! — Declarative HTML Macro for Rust
 
 `html!` is a declarative macro for generating HTML directly inside your Rust
 project. It expands at compile time to code that creates a `String` with html
