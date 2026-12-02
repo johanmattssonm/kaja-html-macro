@@ -30,10 +30,10 @@ fn child_component_simple_loop() -> String {
         <ul>
             <rust>
                 for i in 1..=3 {
-                    let element_id = format!("list item {:?}", i);
+                    let element_id = format!("item {:?}", i);
 
                     <markup>
-                        <li>Simple $element_id</li>
+                        <li>List $element_id</li>
                     </markup>
                 }
             </rust>
@@ -50,9 +50,9 @@ fn child_component_simple_loop() -> String {
     <h1>Hello From Nested Component</h1>
     
     <ul>
-        <li>Simple list item 1</li>
-        <li>Simple list item 2</li>
-        <li>Simple list item 3</li>
+        <li>List item 1</li>
+        <li>List item 2</li>
+        <li>List item 3</li>
     </ul>
 </section>
 ```
