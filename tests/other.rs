@@ -318,3 +318,15 @@ fn test_break_quote() {
     println!("Content {}", content);
     assert!(content.contains("increment('testid');"));
 }
+
+#[test]
+fn test_comma() {
+    let index = 1;
+    let item_index = 2;
+
+    let content = html! {{
+        <button onclick="deleteRow($index, $item_index)">Delete</button>
+    }};
+
+    assert!(content.contains("deleteRow(1, 2)"));
+}

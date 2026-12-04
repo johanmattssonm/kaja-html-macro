@@ -33,6 +33,7 @@ pub enum TokenType {
     SingleQuote,
     Slash,
     Period,
+    Comma,
     None,
 }
 
@@ -104,6 +105,7 @@ impl<'a> HtmlDynamicLexer<'a> {
                 ')' => TokenType::EndParen,
                 '/' => TokenType::Slash,
                 '.' => TokenType::Period,
+                ',' => TokenType::Comma,
                 _ => panic!("Unhandled character: {}", next),
             };
 
@@ -141,6 +143,7 @@ impl<'a> HtmlDynamicLexer<'a> {
             ')' => false,
             '/' => false,
             '.' => false,
+            ',' => false,
             _ => true,
         }
     }
