@@ -118,7 +118,10 @@ impl HtmlContentBuilder {
         rust_code
     }
 
-    fn process_tokens_string(&mut self, input: Vec<HtmlToken>) -> Result<(), HtmlError> {
+    fn process_tokens_string(
+        &mut self,
+        input: Vec<HtmlToken>,
+    ) -> std::result::Result<(), HtmlError> {
         self.rust_buffer
             .push_str("let mut __html_macro_content = String::new();\n");
 
@@ -205,7 +208,7 @@ impl HtmlContentBuilder {
         &mut self,
         tokens: &Vec<HtmlToken>,
         current_index: usize,
-    ) -> Result<usize, HtmlError> {
+    ) -> std::result::Result<usize, HtmlError> {
         let mut current_index = current_index;
         let mut include_code_string = String::new();
         let mut rust = String::new();

@@ -6,7 +6,10 @@ use quote::quote;
 use crate::htmlcontentbuilder::{ErrType, HtmlError};
 use crate::htmllexer::{HtmlDynamicLexer, HtmlToken, TokenType};
 
-pub fn html_quotes(html_content: &str, line_number: isize) -> Result<String, HtmlError> {
+pub fn html_quotes(
+    html_content: &str,
+    line_number: isize,
+) -> std::result::Result<String, HtmlError> {
     let mut updater = HtmlDynamicLexer::new(html_content, line_number);
     updater.lex();
 
@@ -39,7 +42,7 @@ impl<'a> HtmlQuotes<'a> {
         return Some(&self.lexer.tokens[i]);
     }
 
-    fn generate_rust_code(&mut self) -> Result<(), HtmlError> {
+    fn generate_rust_code(&mut self) -> std::result::Result<(), HtmlError> {
         let mut pass_through = String::new();
 
         loop {
@@ -129,7 +132,7 @@ impl<'a> HtmlQuotes<'a> {
         false
     }
 
-    fn process_variables_expression(&mut self) -> Result<String, HtmlError> {
+    fn process_variables_expression(&mut self) -> std::result::Result<String, HtmlError> {
         let mut idx = self.current_index;
 
         let ahead1 = self.get(idx + 1);
@@ -194,7 +197,7 @@ impl<'a> HtmlQuotes<'a> {
         Ok(result)
     }
 
-    fn process_variables(&self) -> Result<String, HtmlError> {
+    fn process_variables(&self) -> std::result::Result<String, HtmlError> {
         let ahead1 = self.get(self.current_index + 1);
 
         if ahead1.is_none() {
